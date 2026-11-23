@@ -197,7 +197,7 @@ services:
   search_service:
     build:
       context: .
-      dockerfile: DOCKERFILE
+      dockerfile: services/search_service/Dockerfile
     command:
       uv run --no-sync --package search_service
     # ports:

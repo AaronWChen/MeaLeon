@@ -5,19 +5,10 @@ description = "MeaLeon suggests recipes for a user to cook! It is a full stack d
 authors = [{ name = "Aaron W. Chen", email = "awc33@cornell.edu" }]
 requires-python=">=3.11,<3.12"
 license = "GPL-3.0-or-later"
-dependencies= [
-    "fastapi",
-    "tqdm",
-    # "backend", 
-    # "search_service"
-]
+dependencies = []
 
-[tool.uv.sources]
-torch = { index = "pytorch" }
-torchaudio = { index = "pytorch" }
-torchvision = { index = "pytorch" }
-# backend = { workspace = true }
-# search_service = { workspace = true }
+[tool.uv]
+package = false
 
 [tool.uv.workspace]
 members = [
@@ -30,11 +21,43 @@ exclude = [
     "services/proxy"
 ]
 
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+[dependency-groups]
+dev = [
+    "black>=25.1.0",
+    "pylint>=3.3.7",
+    "pytest>=9.0.3",
+    "click>=8.0.4",
+    "pre-commit>=4",
+    "nbqa",
+    "ipykernel"
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name="pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
 
 
+[[tool.uv.index]]
+name="PyPI"
+url = "https://pypi.org/simple/"
+default = true
+
+# [tool.uv.sources]
+# torch = { index = "pytorch" }
+# torchaudio = { index = "pytorch" }
+# torchvision = { index = "pytorch" }
+# backend = { workspace = true }
+# search_service = { workspace = true }
+
+# [build-system]
+# requires = ["hatchling"]
+# build-backend = "hatchling.build"
 
 # dependencies = [
 #     "adbc-driver-postgresql>=1.7.0",
@@ -105,39 +128,15 @@ build-backend = "hatchling.build"
 #     "zipp>=3.23.0",
 # ]
 
-[dependency-groups]
-dev = [
-    "black>=25.1.0",
-    "pylint>=3.3.7",
-    "pytest>=9.0.3",
-    "click>=8.0.4",
-    "pre-commit>=4",
-    "nbqa",
-    "ipykernel"
-]
-app = ["fastapi[all]>=0.112.2"]
+# [tool.uv]
+# default-groups = [
+#     "dev",
+#     "app",
+# ]
 
-[tool.uv]
-default-groups = [
-    "dev",
-    "app",
-]
+# [tool.hatch.build.targets.sdist]
+# include = ["MeaLeon"]
 
-[[tool.uv.index]]
-name="pytorch"
-url = "https://download.pytorch.org/whl/cu128"
-explicit = true
-
-
-[[tool.uv.index]]
-name="PyPI"
-url = "https://pypi.org/simple/"
-default = true
-
-
-[tool.hatch.build.targets.sdist]
-include = ["MeaLeon"]
-
-[tool.hatch.build.targets.wheel]
-include = ["MeaLeon"]
+# [tool.hatch.build.targets.wheel]
+# include = ["MeaLeon"]
 
