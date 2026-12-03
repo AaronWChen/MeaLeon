@@ -1,0 +1,1 @@
+This directory should not be in Git due to large file sizes. It should be in DVC or model_serving

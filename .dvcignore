@@ -3,3 +3,5 @@
 # https://dvc.org/doc/user-guide/dvcignore
 
 *:Zone.Identifier
+
+models/sklearn_model/transformed_recipes.pkl

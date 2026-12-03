@@ -7,7 +7,7 @@ FROM ghcr.io/astral-sh/uv:python3.11-trixie-slim
 WORKDIR /app
 
 # Copy from the cache instead of linking since it's a mounted volume
-ENV UV_LINK_MODE=copy
+ENV UV_LINK_MODE=copy UV_COMPILE_BYTECODE=1
 
 # 1) Manifests for EVERY workspace member. 
 #    Keep this list in sync with [tool.uv.workspace] (adjust paths to your layout).
@@ -31,10 +31,10 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-dev --package mealeon-search-service    
 
 # Install project's dependencies using `lockfile` and settings
-RUN --mount=type=cache,target=/root/.cache/uv \
-    --mount=type=bind,source=uv.lock,target=uv.lock \
-    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
-    uv sync --locked --no-install-project --no-dev
+# RUN --mount=type=cache,target=/root/.cache/uv \
+#     --mount=type=bind,source=uv.lock,target=uv.lock \
+#     --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
+#     uv sync --locked --no-install-project --no-dev
 
 # Place executables in the env at the front of the PATH
 ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1

@@ -10,13 +10,14 @@ ENV UV_LINK_MODE=copy \
 # 1) Manifests only: this layer is cached until dependencies change
 COPY pyproject.toml uv.lock ./
 # COPY shared/pyproject.toml shared/
-# COPY backend/pyproject.toml backend/
-# COPY search_service/pyproject.toml search_service/
-# COPY recommend_service/pyproject.toml recommend_service/
-# COPY embedding_generation/pyproject.toml embedding_generation/
-# COPY services/ services/
-# RUN --mount=type=cache,target=/root/.cache/uv \
-#     uv sync --locked --no-dev --package search-service --no-install-workspace
+COPY shared/mealeon_common/pyproject.toml mealeon_common/
+COPY backend/pyproject.toml backend/
+COPY search_service/pyproject.toml search_service/
+COPY recommend_service/pyproject.toml recommend_service/
+COPY embedding_generation/pyproject.toml embedding_generation/
+COPY services/ services/
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --locked --no-dev --package search-service --no-install-workspace
 
 # 2) Source, then install the members this service needs (shared)
 COPY shared/ shared/

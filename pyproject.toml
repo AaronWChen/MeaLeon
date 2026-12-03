@@ -5,7 +5,9 @@ description = "MeaLeon suggests recipes for a user to cook! It is a full stack d
 authors = [{ name = "Aaron W. Chen", email = "awc33@cornell.edu" }]
 requires-python=">=3.11,<3.12"
 license = "GPL-3.0-or-later"
-dependencies = []
+dependencies = [
+    "dvc>=3.67.1",
+]
 
 [tool.uv]
 package = false
@@ -18,7 +20,8 @@ members = [
 exclude = [
     "services/db",
     "services/frontend",
-    "services/proxy"
+    "services/proxy",
+    "shared/src"
 ]
 
 [dependency-groups]
@@ -49,6 +52,7 @@ url = "https://pypi.org/simple/"
 default = true
 
 # [tool.uv.sources]
+# mealeon-common = { workspace = true }
 # torch = { index = "pytorch" }
 # torchaudio = { index = "pytorch" }
 # torchvision = { index = "pytorch" }

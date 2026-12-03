@@ -1,0 +1,1 @@
+Data directory should not be committed to Git due to large file sizes. This directory should be in DVC

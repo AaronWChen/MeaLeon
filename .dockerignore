@@ -1,0 +1,6 @@
+data/
+models/
+.venv/
+.node_modules/
+mlruns/
+.git
